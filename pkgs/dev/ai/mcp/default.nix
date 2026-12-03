@@ -23,7 +23,7 @@ in {
     enable = true;
     servers = {
       atlassian = {
-        url = "https://mcp.atlassian.com/v1/mcp";
+        url = "https://mcp.atlassian.com/v2/mcp";
       };
       context7 = npxServer ["-y" "@upstash/context7-mcp"];
       gdrive = {
