@@ -9,7 +9,7 @@
       crane
       ctop
       dockerfile-language-server
-      hadolint
+      # hadolint
       oras
       regctl
       # podman
