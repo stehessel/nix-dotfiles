@@ -41,6 +41,9 @@ in {
         command = "uvx";
         args = ["mcp-nixos"];
       };
+      openaiDeveloperDocs = {
+        url = "https://developers.openai.com/mcp";
+      };
       patternfly = npxServer ["-y" "@patternfly/patternfly-mcp"];
       prowject = {
         command = lib.getExe prowjectPython;

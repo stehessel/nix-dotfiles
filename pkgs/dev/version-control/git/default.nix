@@ -14,6 +14,7 @@
       # onefetch
       pre-commit
       tuicr
+      worktrunk
     ];
   };
 
