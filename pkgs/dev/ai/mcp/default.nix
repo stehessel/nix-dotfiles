@@ -26,6 +26,7 @@ in {
         url = "https://mcp.atlassian.com/v2/mcp";
       };
       context7 = npxServer ["-y" "@upstash/context7-mcp"];
+      gcp = npxServer ["-y" "@google-cloud/gcloud-mcp"];
       gdrive = {
         command = "/Users/shesselm/go/src/gitlab.com/prodops/mcp-gdrive/.venv/bin/mcp-gdrive";
       };

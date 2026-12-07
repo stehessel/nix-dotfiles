@@ -14,7 +14,6 @@
       # onefetch
       pre-commit
       tuicr
-      worktrunk
     ];
   };
 
@@ -145,6 +144,10 @@
         signByDefault = true;
         signer = "ssh-keygen";
       };
+    };
+
+    worktrunk = {
+      enable = true;
     };
   };
 }
