@@ -3,11 +3,13 @@ _: {
     starship = {
       enable = true;
       settings = {
+        # Place the worktree marker between the directory and Git modules.
+        format = "$username$hostname$localip$shlvl$singularity$kubernetes$nats$directory\${custom.worktree}$all";
         custom.worktree = {
           require_repo = true;
           shell = ["sh"];
           when = ''test -f "$(git rev-parse --git-path commondir)"'';
-          format = "[worktree]($style) ";
+          format = "\n[worktree]($style) ";
           style = "bold cyan";
         };
         gcloud.disabled = true;

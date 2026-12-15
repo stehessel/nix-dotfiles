@@ -34,6 +34,10 @@
       url = "github:redhat-community-ai-tools/prowject";
       flake = false;
     };
+    slack-mcp = {
+      url = "github:redhat-community-ai-tools/slack-mcp";
+      flake = false;
+    };
     supabase-agent-skills = {
       url = "github:supabase/agent-skills";
       flake = false;

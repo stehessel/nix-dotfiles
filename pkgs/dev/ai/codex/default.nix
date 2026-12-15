@@ -8,6 +8,7 @@
 }: let
   inherit (import ../plugins {inherit inputs;}) skills sources;
   codexDir = "${config.xdg.configHome}/codex";
+  slackPython = pkgs.python3.withPackages (ps: [ps.httpx ps.mcp]);
   codexWithEnmaas =
     (pkgs.writeShellScriptBin "codex" ''
       if ! ENMAAS_KEY="$(<${lib.escapeShellArg config.sops.secrets."redhat/enmaas/token".path})" || [[ -z "$ENMAAS_KEY" ]]; then
@@ -23,8 +24,15 @@
 in {
   programs.codex = {
     enable = true;
+    context = ./AGENTS.md;
     enableMcpIntegration = true;
     mutableSettings = true;
+    settings.mcp_servers.slack = {
+      command = lib.getExe slackPython;
+      args = ["${inputs.slack-mcp}/slack_mcp_server.py" "--read-only"];
+      enabled_tools = ["search_messages" "search_channel_messages"];
+      env.SLACK_MCP_WARMUP = "off";
+    };
     skills = {inherit (skills) supabase-postgres-best-practices;};
     plugins = with sources; [
       cc-skills-golang
